@@ -200,13 +200,35 @@
  board.addEventListener('pointerup',e=>{brush(e);finish(e)});
  board.addEventListener('pointercancel',finish);
  board.addEventListener('lostpointercapture',finish);
+ // A tap immediately following a drag can arrive without a synthesized click.
+ // Use the primary touch release on this toolbar and suppress only its matching click.
+ function boardCommand(button,fn){
+   let finger=null,receipt=-Infinity;
+   button.addEventListener('pointerdown',e=>{
+     if(e.pointerType==='touch'&&e.isPrimary&&e.button===0){
+       finger={id:e.pointerId,x:e.clientX,y:e.clientY};
+     }
+   });
+   button.addEventListener('pointercancel',()=>{finger=null});
+   button.addEventListener('pointerup',e=>{
+     if(!finger||finger.id!==e.pointerId)return;
+     const start=finger;finger=null;
+     receipt=performance.now();
+     if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>16||button.disabled)return;
+     if(button.contains(document.elementFromPoint(e.clientX,e.clientY)))fn();
+   });
+   button.addEventListener('click',e=>{
+     if(e.detail!==0&&e.pointerType!=='mouse'&&performance.now()-receipt<800)return;
+     fn();
+   });
+ }
  all('[data-color]').forEach(btn=>{
    btn.style.setProperty('--color',btn.dataset.color);
-   btn.onclick=()=>{pen=btn.dataset.color;all('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))};
+   boardCommand(btn,()=>{pen=btn.dataset.color;all('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))});
  });
- $('undo').onclick=()=>{touches.clear();strokes.pop();paintAll()};
- $('erase').onclick=()=>{touches.clear();strokes.length=0;paintAll()};
- $('endBoard').onclick=()=>source('lake');
+ boardCommand($('undo'),()=>{touches.clear();strokes.pop();paintAll()});
+ boardCommand($('erase'),()=>{touches.clear();strokes.length=0;paintAll()});
+ boardCommand($('endBoard'),()=>source('lake'));
  $('sketch').onclick=()=>source('board');
 
  function statusForCapture(){

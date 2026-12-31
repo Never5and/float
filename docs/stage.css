@@ -17,6 +17,7 @@ button,.pick{touch-action:manipulation;cursor:pointer;border:0;background:transp
 button:active,.pick:active{transform:scale(.954)}
 button:focus-visible,label:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.44;cursor:default}
+button>*,button svg,button svg *{pointer-events:none}
 i[data-icon]{display:inline-flex;align-items:center;justify-content:center;font-style:normal}
 svg{width:1.36rem;height:1.36rem;flex-shrink:0}
 #surface,#lake,#landscape,#effects,#actors,#water,#board,#mirror,#stream,#frameWrap,iframe,#mask{
