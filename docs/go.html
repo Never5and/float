@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>浮光 · 车机入口</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;min-height:100vh;display:grid;place-content:center;padding:5vh 4vw;color:#f9f6ed;
+  font:16px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:linear-gradient(90deg,#071b32ef,#0b1c2fe0 42%,#0a1d34a3),url(moon.webp) 64% 50%/cover fixed #0b2237}
+main{width:min(92vw,910px);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:60px;align-items:center}
+small{font-size:.88rem;color:#ffdda5;letter-spacing:.15em}h1{font-size:clamp(28px,3.2vw,42px);margin:.25em 0 .6em;letter-spacing:.07em;font-weight:500}
+nav,footer{display:flex;gap:10px;flex-wrap:wrap}
+button,a{font:inherit;letter-spacing:.04em;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;
+  padding:.72em .5em;color:inherit;background:#eef7ff14;border:1px solid #cee5ff33;border-radius:14px;touch-action:manipulation}
+button:hover,a:hover{border-color:#ffdfa8}
+nav button{min-width:30%;flex:1;white-space:nowrap}
+nav [aria-pressed=true],a{background:#ffdda4;color:#152536;font-weight:600}
+p{min-height:3.2em;color:#e4ecf1;margin:1.2em 0 .7em}
+#url{font-size:.9em;color:#cce0ef;word-break:break-all;user-select:all;-webkit-user-select:all;margin-bottom:1em}
+footer>*{flex:1}
+figure{margin:0;width:100%;text-align:center}
+img{display:block;width:100%;aspect-ratio:1;border-radius:20px;background:#fff}
+figcaption{margin:.88em auto 0;color:#f9e9ca;font-size:.91em}
+@media(max-width:760px){main{grid-template-columns:1fr;max-width:460px;gap:25px}body{padding:25px 5vw;font-size:15px}
+figure{width:min(57vw,255px);justify-self:center}p{margin:.9em 0 .45em;min-height:0}
+h1{font-size:1.78rem;margin:.18em 0 .5em}nav{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<section>
+  <small>浮光　/　桌面剧场</small>
+  <h1>选择车机入口</h1>
+  <nav aria-label="选择入口">
+    <button data-key="start" aria-pressed="true">通用首页</button>
+    <button data-key="test">实车检测</button>
+    <button data-key="pip">画中画</button>
+    <button data-key="left">L9 左屏</button>
+    <button data-key="right">L9 右屏</button>
+    <button data-key="livis">L8 Livis</button>
+  </nav>
+  <p id="info" aria-live="polite"></p>
+  <div id="url"></div>
+  <footer><button id="copy">复制网址</button><a id="open" href="./">直接打开</a></footer>
+</section>
+<figure><img id="qr" alt="通用首页二维码" src="qr/start.png"><figcaption id="label">通用首页 · 仅限驻车</figcaption></figure>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+const entries={
+ start:['','在车载浏览器打开，或扫码后将网址发送到车机。动效支持网页内触摸穿透，无法单凭网页控制原车桌面。'],
+ test:['?view=probe','打开后点「开始 12 秒透明测试」。若只看到纯色，说明当前浏览器没有透出原车桌面。'],
+ pip:['?view=pip','尝试将动画短片放进系统小窗。小窗有背景，需浏览器和车机支持。'],
+ left:['?device=l9&panel=left','23 款 L9 中控屏用这个入口，副驾屏用右屏入口。两边选同一动效和速度，并保持窗口比例一致。'],
+ right:['?device=l9&panel=right','23 款 L9 副驾屏用这个入口，中控屏用左屏入口。两边按设备时间对齐，播放控制各自独立。'],
+ livis:['?device=l8','26 款 L8 Livis 入口。打开后按实际窗口比例适配。宽屏下可在「调节」选择左侧、右侧或两侧。']
+};
+const buttons=Array.from(document.querySelectorAll('nav button'));
+function select(btn){
+ const key=btn.dataset.key,entry=entries[key],url='https://never5and.github.io/float/'+entry[0];
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b===btn));
+ $('qr').src='qr/'+key+'.png';$('qr').alt=btn.textContent+'二维码';$('info').textContent=entry[1];
+ $('url').textContent=url;$('open').href=url;$('copy').textContent='复制网址';
+ $('label').textContent=btn.textContent+' · 仅限驻车';
+}
+buttons.forEach(b=>b.onclick=()=>select(b));select(buttons[0]);
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('url').textContent);$('copy').textContent='已复制'}
+ catch(e){const r=document.createRange();r.selectNodeContents($('url'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='请长按复制'}
+};
+</script>
+</body></html>

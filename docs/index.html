@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="lake">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="浮光桌面剧场，在可交互的网页上叠加双侠、锦鲤、落樱、天灯。提供车机透明测试，限安全驻车使用。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ax4/+k70GciNxnLPsqQIdPGQL60evmSEIHDCw0Td8Ww='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'none'; object-src 'none'; frame-src https:; base-uri 'none'; form-action 'none'">
+<title>浮光 · 桌面剧场</title>
+<script>if(/(?:^|[?&])view=(?:overlay|clear)(?:&|$)/.test(location.search))document.documentElement.dataset.mode='embed';</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23112738'/%3E%3Cpath d='M9 19Q28 24 31 32Q39 21 56 17L39 37L30 38L18 47L24 35Z' fill='%23ffdfa2'/%3E%3Cpath d='M12 48Q39 39 52 44' fill='none' stroke='%23ffdfa2' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stage.css">
+</head>
+<body>
+<main id="surface" aria-label="浮光桌面">
+  <section id="lake" aria-label="月下山湖，轻点湖面泛起水波">
+    <div id="landscape"></div>
+    <canvas id="water" aria-hidden="true"></canvas>
+    <button id="timepiece" aria-label="打开秒表" title="打开秒表">
+      <span id="time"><span id="hours">00</span><span class="colon">:</span><span id="minutes">00</span></span>
+      <span id="calendar"></span>
+    </button>
+    <div id="watch" hidden>
+      <button id="watchClose" aria-label="关闭秒表" class="icon-button" data-icon="close"></button>
+      <span class="watch-title">秒表</span><div id="watchTime">00:00.0</div>
+      <div class="row"><button class="action primary" id="watchGo">开始</button><button class="action" id="watchReset">归零</button></div>
+    </div>
+    <canvas id="board" aria-label="指尖画板" hidden></canvas>
+    <div id="paintTools" hidden>
+      <button data-color="#fff1c3" aria-label="月白色" aria-pressed="true"></button>
+      <button data-color="#74edf1" aria-label="湖蓝色" aria-pressed="false"></button>
+      <button data-color="#ff9f94" aria-label="珊瑚色" aria-pressed="false"></button>
+      <button data-color="#b7e393" aria-label="草绿色" aria-pressed="false"></button>
+      <span class="divider"></span>
+      <button id="undo" aria-label="撤销" data-icon="undo"></button>
+      <button id="erase" aria-label="清空画板" data-icon="bin"></button>
+      <button id="endBoard" aria-label="退出画板" data-icon="close"></button>
+    </div>
+  </section>
+  <section id="frameWrap" hidden aria-label="网页底层"></section>
+  <section id="mirror" hidden aria-label="实时共享预览"><video id="stream" playsinline muted autoplay disablepictureinpicture></video></section>
+</main>
+<div id="effects" aria-hidden="true" inert>
+  <canvas id="actors"></canvas>
+  <img id="sticker" alt="" draggable="false" hidden>
+  <canvas id="still" hidden></canvas>
+</div>
+<header id="top">
+  <button class="brand" id="brand" title="选择底层画面" aria-label="浮光桌面剧场，选择底层画面"><i data-icon="mark"></i><b>浮光</b><span class="brand-line"></span><span class="product">桌面剧场</span></button>
+  <nav aria-label="画面控制">
+    <button class="glass" id="layers" aria-label="选择底层画面"><i data-icon="layers"></i><span>底层画面</span></button>
+    <button class="glass" id="probe" aria-label="实车检测"><i data-icon="scan"></i><span>实车检测</span></button>
+    <button class="glass icon-button" id="full" title="全屏" aria-label="全屏" data-icon="expand"></button>
+  </nav>
+</header>
+<div id="context" hidden>
+  <button class="icon-button" id="srcBack" aria-label="回到网页桌面" data-icon="home"></button>
+  <span id="srcName"></span>
+  <button class="icon-button" id="flip" title="把控件移到另一边" aria-label="把控件移到另一边" data-icon="next" hidden></button>
+  <button id="stopSrc">结束</button>
+</div>
+<div id="footer">
+  <div id="note"><span class="dot"></span><span id="noteText">网页桌面</span><span class="middot">·</span><span>仅限驻车</span></div>
+  <nav id="dock" aria-label="动效与设置">
+    <button data-scene="duel" aria-pressed="true"><i data-icon="duel"></i><span>双侠</span></button>
+    <button data-scene="koi" aria-pressed="false"><i data-icon="koi"></i><span>锦鲤</span></button>
+    <button data-scene="petal" aria-pressed="false"><i data-icon="petal"></i><span>落樱</span></button>
+    <button data-scene="lantern" aria-pressed="false"><i data-icon="lantern"></i><span>天灯</span></button>
+    <button id="custom" data-scene="custom" aria-pressed="false"><i data-icon="plus"></i><span>自选</span></button>
+    <span class="divider"></span>
+    <button id="pause"><i data-icon="pause"></i><span>暂停</span></button>
+    <button id="settings"><i data-icon="tune"></i><span>调节</span></button>
+    <button id="hide"><i data-icon="down"></i><span>收起</span></button>
+  </nav>
+  <button id="sketch" class="glass" aria-label="打开指尖画板"><i data-icon="pen"></i><span>指尖画板</span></button>
+</div>
+<button id="reveal" class="glass icon-button" aria-label="展开控制栏" data-icon="up" hidden></button>
+<div id="mask" hidden></div>
+<aside id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="heading">
+  <div class="panel-head">
+    <h1 id="heading"></h1>
+    <button class="icon-button" id="dismiss" data-icon="close" aria-label="关闭"></button>
+  </div>
+  <div id="panelBody">
+    <section id="p-settings" hidden>
+      <div class="param"><label for="scale">大小</label><input id="scale" type="range" min="45" max="160" step="5"><output for="scale"></output></div>
+      <div class="param"><label for="opacity">不透明度</label><input id="opacity" type="range" min="15" max="100" step="5"><output for="opacity"></output></div>
+      <div class="param"><label for="speed">速度</label><input id="speed" type="range" min="30" max="160" step="5"><output for="speed"></output></div>
+      <div class="param" id="posRow"><label for="pos">左右位置</label><input id="pos" type="range" min="0" max="100" step="1"><output for="pos"></output></div>
+      <div class="param" id="heightRow"><label for="height">上下位置</label><input id="height" type="range" min="30" max="85" step="1"><output for="height"></output></div>
+      <div class="group" id="zoneRow"><h2>活动区域</h2>
+        <div class="seg" id="zones"><button data-zone="center">居中</button><button data-zone="left">左侧</button><button data-zone="right">右侧</button><button data-zone="both">两侧</button></div>
+        <p class="muted" id="zoneInfo"></p>
+      </div>
+      <div class="group">
+        <h2>画面布局</h2>
+        <div class="seg" id="devices"><button data-device="auto">自动</button><button data-device="l9">L9 双联屏</button><button data-device="l8">L8 Livis</button></div>
+        <p id="modelInfo" class="muted"></p>
+      </div>
+      <div class="group" id="pairRow" hidden>
+        <h2>双屏拼接</h2>
+        <div class="seg" id="pairs"><button data-pair="single">独立播放</button><button data-pair="left">我是左屏</button><button data-pair="right">我是右屏</button></div>
+        <p class="muted" id="pairNote">两边分别选左右屏，保持同样的动效、速度和窗口比例。拼接用设备时钟对齐，设置各自独立。</p>
+      </div>
+      <div class="row">
+        <button class="action" id="reset">恢复默认</button>
+        <button class="action primary" id="done">完成</button>
+      </div>
+    </section>
+    <section id="p-layers" hidden>
+      <p class="intro">动效会让开触摸，下面的网页仍然可以点按、滑动。</p>
+      <div class="choices">
+        <button data-source="lake"><i data-icon="lake"></i><span><b>月下山湖</b><small>轻点湖面起涟漪，点时钟开秒表</small></span><i data-icon="next"></i></button>
+        <button data-source="board"><i data-icon="pen"></i><span><b>指尖画板</b><small>试着从小人身上划过去</small></span><i data-icon="next"></i></button>
+        <button data-source="frame"><i data-icon="window"></i><span><b>叠加到网页</b><small>输入允许嵌入的 HTTPS 网址</small></span><i data-icon="next"></i></button>
+        <button data-source="pip"><i data-icon="pip"></i><span><b>画中画小窗</b><small id="pipInfo"></small></span><i data-icon="next"></i></button>
+        <button data-source="capture"><i data-icon="mirror"></i><span><b>实时共享画面</b><small id="captureInfo"></small></span><i data-icon="next"></i></button>
+        <button data-source="probe"><i data-icon="scan"></i><span><b>原车桌面透明测试</b><small>临时清空网页底色，观察浏览器后方</small></span><i data-icon="next"></i></button>
+      </div>
+    </section>
+    <section id="p-frame" hidden>
+      <p class="intro">打开你信任的网页，动效浮在它的上方。收起工具栏后，可以直接操作网页。</p>
+      <label for="target">网页地址</label>
+      <input id="target" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…">
+      <p id="urlError" class="error" role="alert" hidden></p>
+      <p class="muted">仅支持允许嵌入的 HTTPS 页面。部分站点会拒绝加载或限制功能。请勿在嵌入页登录、支付或填写隐私信息。</p>
+      <div class="row"><button class="action" data-open="layers">返回</button><button class="action primary" id="startFrame">打开网页</button></div>
+    </section>
+    <section id="p-capture" hidden>
+      <p id="captureState" class="intro"></p>
+      <p class="muted">选择另外的屏幕、窗口或标签页。请避开本页所在的屏幕，以免画面无限重复。共享只提供实时画面，不能操作原窗口。</p>
+      <p class="muted">本页不录音、不保存、不上传共享画面。点「停止共享」或离开页面即可结束。</p>
+      <p class="error" id="captureError" hidden role="alert"></p>
+      <div class="row"><button class="action" data-open="layers">返回</button><button class="action primary" id="startCapture">选择共享窗口</button></div>
+    </section>
+    <section id="p-pip" hidden>
+      <p class="intro" id="pipState"></p>
+      <div class="seg" id="clips"><button data-clip="duel">双侠</button><button data-clip="koi">锦鲤</button><button data-clip="petal">落樱</button><button data-clip="lantern">天灯</button></div>
+      <video id="clip" controls loop muted playsinline webkit-playsinline preload="none" aria-label="画中画循环短片"></video>
+      <p class="muted">小窗播放带背景的无声循环短片，窗外可操作桌面。能否悬浮、移动和在后台播放由车机决定。离开驻车状态前请关闭。</p>
+      <p class="error" id="pipError" role="alert" hidden></p>
+      <div class="row"><button class="action" data-open="layers">返回</button><button class="action primary" id="floatClip">打开画中画</button></div>
+    </section>
+    <section id="p-probe" hidden>
+      <p class="intro">请安全驻车后再试。山水和时钟会暂时消失。观察后方有没有实时变化的原车桌面，只在空白处轻点一次。</p>
+      <div class="report">
+        <div><span>浏览器窗口</span><b id="metrics"></b></div>
+        <div><span>屏幕布局</span><b id="layoutResult"></b></div>
+        <div><span>实时共享接口</span><b id="apiResult"></b></div>
+        <div><span>画中画接口</span><b id="pipResult"></b></div>
+        <div><span>桌面透视</span><b id="seenResult"></b></div>
+        <div><span>测试区点按</span><b id="hitResult"></b></div>
+      </div>
+      <p class="muted">纯色或空白表示浏览器仍挡住桌面。即使看到了桌面，也不能据此判断触摸能传到原车应用。</p>
+      <button class="action primary block" id="beginTest">开始 12 秒透明测试</button>
+      <div class="row alternatives"><button class="action" data-open="pip"><i data-icon="pip"></i>画中画</button><button class="action" data-open="capture"><i data-icon="mirror"></i>实时共享</button></div>
+      <button class="plain" id="copyReport"><i data-icon="copy"></i>复制检测信息</button>
+      <textarea id="reportText" rows="4" readonly hidden aria-label="检测信息"></textarea>
+    </section>
+    <section id="p-result" hidden>
+      <p class="intro" id="touchSummary">浏览器无法自行读取桌面，请按实际观察选择。</p>
+      <div class="choices">
+        <button data-seen="blank"><i data-icon="off"></i><span><b>纯色、空白或浏览器底色</b><small>保留可操作的网页桌面</small></span><i data-icon="next"></i></button>
+        <button data-seen="live"><i data-icon="eye"></i><span><b>实时变化的原车桌面</b><small>继续使用透明背景，仍不代表系统触控穿透</small></span><i data-icon="next"></i></button>
+        <button data-seen="unsure"><i data-icon="scan"></i><span><b>不确定</b><small>返回检测页，可重新测试</small></span><i data-icon="next"></i></button>
+      </div>
+    </section>
+    <section id="p-custom" hidden>
+      <p class="intro">选一张透明底的小人或动画放到画面里。也可以点「调节」改变它的大小和位置。</p>
+      <div id="preview" hidden><img alt="自选素材预览" id="sample"></div>
+      <label class="action block pick" for="file" tabindex="0" role="button"><i data-icon="plus"></i><span id="pickText">从本机选择</span></label>
+      <input type="file" id="file" accept="image/png,image/webp,image/gif" hidden>
+      <p class="muted">支持透明 PNG、WebP 和 GIF，最大 12 MB。素材仅在本机临时显示。浏览器若未开放文件选择，可使用内置动效。</p>
+      <p class="error" id="fileError" hidden role="alert"></p>
+      <div class="row"><button class="action" id="removeFile" disabled>移除</button><button class="action primary" id="useFile" disabled>放到画面</button></div>
+    </section>
+  </div>
+</aside>
+<div id="testing" hidden>
+  <span id="count">12 秒</span><span id="touchLabel">观察原车桌面</span><button id="testDone">结束测试</button>
+</div>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<noscript>请在浏览器中开启 JavaScript 以播放动效。</noscript>
+<script src="icons.js"></script>
+<script src="theatre.js"></script>
+<script src="stage.js"></script>
+</body>
+</html>
