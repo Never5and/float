@@ -37,6 +37,11 @@ header a svg{width:15px}h1,h2,p,ol,figure{margin:0}h1{font-size:clamp(32px,4vw,4
 .shot{display:block;font-size:14px;line-height:1.5;text-decoration:none;color:#dfedec;text-align:center}
 .shot img{display:block;width:100%;height:auto;border-radius:22px;border:5px solid #061015;outline:1px solid #5b7780;box-shadow:0 12px 28px #020b1538;margin-bottom:13px}
 figcaption{font-size:12px;text-align:center;margin-top:12px;letter-spacing:.045em}
+#demo{display:flex;align-items:center;justify-content:center;gap:9px;width:fit-content;margin:11px auto 0;
+  padding:9px 20px;min-height:43px;border-radius:22px;background:#15343b;border:1px solid #35756e;
+  color:#a0f1de;text-decoration:none;letter-spacing:.03em;font-size:14px;font-weight:560}
+#demo svg{height:15px;width:15px}#demo:active{background:#265458}
+.clipnote{text-align:center;color:#97b4b8;font-size:12px;margin-top:7px}
 .guide{padding:30px 0 34px;border-top:1px solid #e5f9ff1a}
 h2{font-size:23px;letter-spacing:.03em}
 ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:27px;margin-top:25px}
@@ -90,6 +95,8 @@ footer{font-size:12px;padding:23px 0;border-top:1px solid #e5f9ff1a}
 <a class="shot" href="album.png"><img src="album.png" width="480" height="920" alt="进入相册后两名角色仍然可见">相册打开，动画继续</a>
 </div>
 <figcaption>安卓 12 模拟器实测截图 · 点图可放大</figcaption>
+<a id="demo" href="demo.mp4"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8V14.2L14 8Z" fill="currentColor"/></svg>看桌面悬浮与点按实测</a>
+<p class="clipnote">安卓 15 模拟器录屏，帧率较低</p>
 </figure>
 </section>
 <section class="guide">
