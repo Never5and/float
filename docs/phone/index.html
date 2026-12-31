@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1820">
+<meta name="description" content="把双侠、锦鲤、落樱和天灯放上安卓手机桌面。透明悬浮，图标仍可点按。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+<title>浮光剧场 · 安卓桌面悬浮版</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffcf8c' d='M11 1Q12 11 22 12Q12 13 11 23Q10 13 0 12Q10 11 11 1M20 0L21 3L24 4L21 5L20 8L19 5L16 4L19 3Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html{background:#0b1820;color:#f8f1e3;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:radial-gradient(ellipse 68% 480px at 72% 22%,#16404a99,transparent),linear-gradient(155deg,#0d202b 0%,#0b1820 55%)}
+a{color:#8de6d5;text-underline-offset:.22em}a:focus-visible,summary:focus-visible{outline:3px solid #8de6d5;outline-offset:5px}
+a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+main,header,footer{width:min(1040px,89%);margin:auto}
+header,header a,.name,.action,.tag,.scan,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{padding:30px 0;border-bottom:1px solid #e5f9ff1a}
+.name{font-size:21px;letter-spacing:.08em;font-weight:680;gap:11px}
+.name svg{color:#ffcd8c;width:28px;height:28px}
+header a{font-size:14px;gap:8px;color:#c4d5d8;text-decoration:none;padding:8px 0 8px 7px}
+header a svg{width:15px}h1,h2,p,ol,figure{margin:0}h1{font-size:clamp(32px,4vw,48px);letter-spacing:.022em;line-height:1.3;margin:19px 0 16px}
+.hero{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:6%;padding:55px 0 48px}
+.tag{font-size:13px;color:#89ead6;gap:9px;letter-spacing:.11em;font-weight:560}
+.tag:before{content:"";width:7px;height:7px;background:#89ead6;box-shadow:0 0 14px #69dabc;display:block;border-radius:50%}
+.copy{color:#c3d6da;max-width:27em;line-height:1.86}
+.action{background:#ffcf91;color:#142028;justify-content:center;min-height:56px;max-width:366px;border-radius:17px;gap:10px;padding:12px 16px;text-decoration:none;font-size:17px;font-weight:720;margin:27px 0 9px;box-shadow:0 7px 25px #020e172e}
+.action svg{width:22px;height:22px}.action:active{background:#f8bf75}
+.small,figcaption,.step p,.details p,footer{font-size:14px;color:#abc2c9}
+.small{font-size:13px;text-align:center;max-width:366px}
+.scan{gap:16px;margin-top:24px}.scan img{width:90px;height:90px;border-radius:12px}
+.scan p{font-size:13px;color:#aac2c7;line-height:1.8}.scan strong{color:#dbe9e8;font-size:15px;font-weight:570}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:5%;width:100%}
+.shot{display:block;font-size:14px;line-height:1.5;text-decoration:none;color:#dfedec;text-align:center}
+.shot img{display:block;width:100%;height:auto;border-radius:22px;border:5px solid #061015;outline:1px solid #5b7780;box-shadow:0 12px 28px #020b1538;margin-bottom:13px}
+figcaption{font-size:12px;text-align:center;margin-top:12px;letter-spacing:.045em}
+.guide{padding:30px 0 34px;border-top:1px solid #e5f9ff1a}
+h2{font-size:23px;letter-spacing:.03em}
+ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:27px;margin-top:25px}
+.step{position:relative;padding-left:42px}
+.step b{font-weight:620;font-size:17px}
+.step em{font-size:14px;color:#ffcf91;font-style:normal;font-variant-numeric:tabular-nums;position:absolute;left:0;top:0;border:1px solid #6c6251;width:30px;height:30px;text-align:center;border-radius:50%;line-height:28px}
+.step p{margin-top:6px;line-height:1.8}
+.details{padding:0 0 32px}.details details{border-top:1px solid #e5f9ff1a}.details p{max-width:53em;margin:0 0 18px;line-height:1.85}
+summary{cursor:pointer;font-size:15px;color:#e3ecec;padding:15px 0}summary::marker{color:#83cdbf}
+code{display:block;color:#c4e9dd;overflow-wrap:anywhere;font:13px/1.6 monospace;margin:6px 0 12px;user-select:all}
+footer{font-size:12px;padding:23px 0;border-top:1px solid #e5f9ff1a}
+#apple{padding:17px 0 2px;color:#ffd8a3;font-size:15px}#apple[hidden]{display:none}
+.ios #get,.ios .small,.ios .guide,.ios .scan{display:none}
+.ios #apple{padding-top:12px}.ios #apple .action{margin-top:16px}
+@media(max-width:840px){
+ .hero{padding:36px 0;gap:5%}.scan{display:none}ol{gap:16px}.step{padding-left:35px}.step em{width:25px;height:25px;line-height:23px}.step b{font-size:16px}
+}
+@media(max-width:700px){
+ main,header,footer{width:min(89.6%,478px)}
+ header{padding:14px 0}.name{font-size:19px;gap:8px}.name svg{width:24px;height:24px}
+ .hero{display:flex;flex-direction:column;gap:26px;padding:26px 0}
+ .intro,figure{width:100%}.tag{font-size:12px}
+ h1{font-size:clamp(26px,7.7vw,37px);margin:10px 0 9px;letter-spacing:.01em}
+ .copy{font-size:15px;line-height:1.72;max-width:none}
+ .action,.small{max-width:none}.action{min-height:53px;margin-top:18px}.small{font-size:12px}
+ figure{max-width:369px}.shots{gap:5%}.shot{font-size:13px}.shot img{border-width:4px;border-radius:17px;margin-bottom:10px}
+ figcaption{margin-top:9px}.guide{padding:24px 0}h2{font-size:20px}ol{grid-template-columns:1fr;margin-top:18px;gap:19px}
+ .step{padding-left:39px}.step p{margin-top:3px}.step em{width:27px;height:27px;line-height:25px}
+ .details{padding:0 0 13px}footer{gap:15px}.details summary{font-size:14px}
+}
+</style>
+<script src="platform.js" defer></script>
+</head>
+<body>
+<header><div class="name"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M10 2 Q11 11 19 12 Q11 13 10 22 Q9 13 1 12 Q9 11 10 2 M19 1 L20.3 4.8 L24 6 L20.3 7.2 L19 11 L17.7 7.2 L14 6 L17.7 4.8 M19 15 L20 18 L23 19 L20 20 L19 23 L18 20 L15 19 L18 18"/></svg>浮光剧场</div>
+<a href="../">网页版 <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a></header>
+<main>
+<section class="hero">
+<div class="intro">
+<div class="tag">安卓手机 · 桌面悬浮版</div>
+<h1>让小人站上你的桌面</h1>
+<p class="copy">双侠在图标间交手，锦鲤游过屏幕。保留原来的壁纸和应用，点在小人身上也能操作下方图标。</p>
+<div id="apple" hidden>iPhone 和 iPad 无法安装这个安卓应用。Safari 网页不能在系统桌面透明悬浮。可尝试有背景的视频小窗，支持情况因设备而异。<a class="action" href="../?view=pip">试用画中画小窗</a></div>
+<a class="action" id="get" href="FloatStage-1.0.0.apk" download="FloatStage-1.0.0.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3q0 3 3 3h10q3 0 3-3v-3"/></svg>下载安卓安装包</a>
+<p class="small">安卓 8.0 及以上　·　v1.0.0　·　393 KB</p>
+<div class="scan"><a href="../qr/phone.png" aria-label="查看大图"><img src="../qr/phone.png" width="90" height="90" alt="安卓手机版下载页二维码"></a><p><strong>用安卓手机扫码打开</strong><br>需安装应用并允许悬浮窗<br>仅打开网页无法透出手机桌面</p></div>
+</div>
+<figure aria-label="安卓系统实际运行截图">
+<div class="shots">
+<a class="shot" href="desktop.png"><img src="desktop.png" width="480" height="920" alt="小人叠在系统相册图标上">点小人下的相册</a>
+<a class="shot" href="album.png"><img src="album.png" width="480" height="920" alt="进入相册后两名角色仍然可见">相册打开，动画继续</a>
+</div>
+<figcaption>安卓 12 模拟器实测截图 · 点图可放大</figcaption>
+</figure>
+</section>
+<section class="guide">
+<h2>第一次使用</h2>
+<ol>
+<li class="step"><em>1</em><b>安装并打开应用</b><p>用安卓手机的系统浏览器下载安装包，安装后打开「浮光剧场」。只打开网页无法显示系统桌面。</p></li>
+<li class="step"><em>2</em><b>允许悬浮窗</b><p>点「去授权悬浮窗」。若出现应用列表，选择「浮光剧场」，允许显示在其他应用上层，然后返回。</p></li>
+<li class="step"><em>3</em><b>回到真实桌面</b><p>选择动效，点「开启悬浮并返回桌面」。可从通知栏或应用里关闭，锁屏后自动停止。</p></li>
+</ol>
+</section>
+<section class="details">
+<details><summary>支持哪些设备？</summary><p>需要支持 APK 和系统悬浮窗权限的安卓手机。不同品牌的后台限制可能影响运行。iPhone、iPad 和无法安装 APK 的设备不能使用该安装包。理想车机请在安全驻车时使用<a href="../">车机网页版</a>，普通浏览器不能直接透出系统桌面。</p></details>
+<details><summary>悬浮窗可以读取我的操作吗？</summary><p>这个版本的动画窗不接收触摸，没有联网、录屏、相机、麦克风或无障碍权限。通知权限用于提供快速关闭入口，可选择拒绝。系统或应用可能会在支付、授权等敏感界面隐藏悬浮窗或限制触摸，这时请先关闭动画。</p></details>
+<details><summary>如何调节动效和显示时间？</summary><p>重新打开「浮光剧场」会暂时隐藏悬浮。选双侠、锦鲤、落樱或天灯，上滑可调节大小、不透明度和定时。双侠和锦鲤可以调整位置，缩小后能左右移动。点「应用并返回桌面」后重新计时。</p></details>
+<details><summary>安装包信息与校验</summary><p>独立制作的安卓应用，包名 cn.floatstage.mobile，使用独立签名。只在信任来源且系统允许时安装。<br>文件 SHA-256<code>6c7a26c597bc89f6a7b7b7138280d7d455bc73ddf2258022ad0824c6b51be6a6</code>签名证书 SHA-256<code>84c0d074df8d52cecc6d141204f29f3bb5fd8663d34e18f05e2b3ef707e3e2bb</code></p></details>
+</section>
+</main>
+<footer><span>浮光剧场 · 手机版</span><a href="../go.html">车机入口与二维码</a></footer>
+</body>
+</html>
